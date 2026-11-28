@@ -301,9 +301,9 @@ def make_figures(m, store):
     x = np.arange(len(g)); bw = 0.26
     fig, axs = plt.subplots(1, 2, figsize=(10, 3.8))
     for ax, cols, labels, title, unit in [
-        (axs[0], ["jitter_raw", "jitter_prof", "jitter_ours"], ["Raw", "Professor (ground)", "Ours (+bonus)"],
+        (axs[0], ["jitter_raw", "jitter_prof", "jitter_ours"], ["Raw", "Ground correction only", "Full post-processing"],
          "Jitter (lower is better)", "mm / frame²"),
-        (axs[1], ["bonecv_raw", "bonecv_ours"], ["Raw", "Ours (+bonus)"],
+        (axs[1], ["bonecv_raw", "bonecv_ours"], ["Raw", "Full post-processing"],
          "Bone-length variation (lower is better)", "CV (%)")]:
         colors = [C_RAW, C_PROF, C_OURS] if len(cols) == 3 else [C_RAW, C_OURS]
         n = len(cols)
